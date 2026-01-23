@@ -1,0 +1,29 @@
+# Configuration for Rails Best Practices
+
+# Exclude directories
+exclude: vendor,db/migrate,bin,tmp,log
+
+# Enable specific checks
+MoveFinderToNamedScopeCheck: { }
+UseModelAssociationCheck: { }
+UseScopeAccessCheck: { }
+AddModelVirtualAttributeCheck: { }
+ReplaceComplexCreationWithFactoryMethodCheck: { }
+MoveModelLogicIntoModelCheck: { }
+OveruseRouteCustomizationsCheck: { }
+NeedlessDeepNestingCheck: { }
+NotUseDefaultRouteCheck: { }
+KeepFindersOnTheirOwnModelCheck: { }
+LawOfDemeterCheck: { }
+UseBeforeFilterCheck: { }
+IsolateSeedDataCheck: { }
+AlwaysAddDbIndexCheck: { }
+UseMultipartAlternativeAsContentTypeOfEmailCheck: { }
+SimplifyRenderInControllersCheck: { }
+SimplifyRenderInViewsCheck: { }
+RemoveEmptyHelpersCheck: { }
+RemoveTabCheck: { }
+RemoveTrailingWhitespaceCheck: { }
+UseQueryAttributeCheck: { }
+UseSayWithTimeInMigrationsCheck: { }
+UseObserverCheck: { }

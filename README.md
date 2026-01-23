@@ -19,7 +19,20 @@ Ruby on Railsの静的解析ツールの検証
 bundle install
 ```
 
-## 静的解析ツールの実行方法
+## すべての静的解析ツールを一括実行
+
+```bash
+./run_analysis.sh
+```
+
+このスクリプトは以下のツールを順番に実行します：
+1. Brakeman
+2. RuboCop
+3. Reek
+4. Rails Best Practices
+5. RubyCritic
+
+## 静的解析ツールの個別実行方法
 
 ### Brakeman（セキュリティ脆弱性検出）
 ```bash

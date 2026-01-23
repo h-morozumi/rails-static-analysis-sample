@@ -1,0 +1,36 @@
+---
+detectors:
+  # Enable all code smell detectors
+  IrresponsibleModule:
+    enabled: true
+  UncommunicativeMethodName:
+    enabled: true
+  UncommunicativeVariableName:
+    enabled: true
+  TooManyInstanceVariables:
+    enabled: true
+    max_instance_variables: 4
+  TooManyStatements:
+    enabled: true
+    max_statements: 5
+  LongParameterList:
+    enabled: true
+    max_params: 3
+  DuplicateMethodCall:
+    enabled: true
+  FeatureEnvy:
+    enabled: true
+  NestedIterators:
+    enabled: true
+    max_allowed_nesting: 1
+  ControlParameter:
+    enabled: true
+  ClassVariable:
+    enabled: true
+
+exclude_paths:
+  - vendor
+  - db/migrate
+  - bin
+  - config
+  - test
