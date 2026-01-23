@@ -1,0 +1,31 @@
+<h1>User Profile</h1>
+
+<!-- Vulnerability: XSS - using raw() to bypass HTML escaping (Brakeman) -->
+<div class="user-info">
+  <h2><%= raw @user.name %></h2>
+  <p>Email: <%= raw @user.email %></p>
+  <p>Role: <%= @user.role %></p>
+</div>
+
+<!-- Vulnerability: XSS - using html_safe (Brakeman) -->
+<div class="bio">
+  <%= @user.bio.html_safe if @user.bio %>
+</div>
+
+<!-- Vulnerability: Unescaped JavaScript (Brakeman) -->
+<script>
+  var userName = '<%= @user.name %>';
+  var userEmail = '<%= @user.email %>';
+  console.log('User: ' + userName);
+</script>
+
+<!-- Vulnerability: Direct interpolation in href (Brakeman) -->
+<a href="<%= params[:redirect_url] %>">Back</a>
+
+<div class="posts">
+  <h3>User Posts:</h3>
+  <% @user.posts.each do |post| %>
+    <!-- Vulnerability: XSS in loop -->
+    <div><%= raw post.title %></div>
+  <% end %>
+</div>

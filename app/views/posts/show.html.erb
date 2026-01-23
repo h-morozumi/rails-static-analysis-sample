@@ -1,0 +1,32 @@
+<h1>Post Details</h1>
+
+<!-- Vulnerability: XSS using raw (Brakeman) -->
+<div class="post-title">
+  <h2><%= raw @post.title %></h2>
+</div>
+
+<!-- Vulnerability: XSS using html_safe (Brakeman) -->
+<div class="post-content">
+  <%= @post.content.html_safe %>
+</div>
+
+<!-- Vulnerability: Unescaped user input in JavaScript (Brakeman) -->
+<script>
+  var postTitle = '<%= @post.title %>';
+  var postContent = '<%= @post.content %>';
+  document.title = postTitle;
+</script>
+
+<!-- Vulnerability: Direct parameter usage in view (Brakeman) -->
+<div class="custom-css">
+  <style>
+    .custom { color: <%= params[:color] %>; }
+  </style>
+</div>
+
+<div class="author">
+  <p>Author: <%= link_to raw(@post.user.name), user_path(@post.user) %></p>
+</div>
+
+<!-- Vulnerability: onclick with user input -->
+<button onclick="alert('<%= params[:message] %>')">Show Message</button>
