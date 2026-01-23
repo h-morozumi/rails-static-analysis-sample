@@ -7,8 +7,8 @@ Ruby on Railsの静的解析ツールの検証
 
 ## 使用している静的解析ツール
 
-1. **Rubocop** - Rubyのスタイルガイドとベストプラクティスのチェック
-2. **Brakeman** - セキュリティ脆弱性の検出
+1. **Brakeman** - セキュリティ脆弱性の検出
+2. **RuboCop** - Rubyのスタイルガイドとベストプラクティスのチェック
 3. **RubyCritic** - コード品質の分析
 4. **Reek** - コードスメルの検出
 5. **Rails Best Practices** - Railsのベストプラクティス違反の検出
@@ -58,6 +58,19 @@ bundle exec reek app
 ```bash
 bundle exec rails_best_practices .
 ```
+
+## 検証結果
+
+詳細な検証結果は [TEST_RESULTS.md](TEST_RESULTS.md) を参照してください。
+
+### サマリー
+- ✅ Brakeman: 14件のセキュリティ警告を検出
+- ✅ RuboCop: 多数のスタイル違反を検出
+- ✅ Reek: 67件のコードスメルを検出
+- ✅ Rails Best Practices: 20件の警告を検出
+- ✅ RubyCritic: コード品質スコア 89.53
+
+すべてのツールが正常に動作し、意図的に埋め込まれた問題を検出できることを確認しました。
 
 ## 含まれている脆弱性の一覧
 
